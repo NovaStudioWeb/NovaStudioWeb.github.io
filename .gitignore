@@ -1,0 +1,12 @@
+# Dependencias y entorno local
+node_modules/
+.env
+.env.local
+
+# Panel de administración local (no subir a GitHub Pages)
+admin/
+
+# Archivos de sistema
+.DS_Store
+Thumbs.db
+*.log

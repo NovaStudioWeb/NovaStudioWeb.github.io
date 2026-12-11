@@ -1,0 +1,247 @@
+   /* =========================================
+            TESTIMONIOS.CSS - NOVA STUDIO WEB
+            ========================================= */
+
+            /* --- FULL-SCREEN HERO PARA TESTIMONIOS --- */
+            .testimonials-hero {
+                padding-top: 20px;
+                position: relative;
+                min-height: 100vh; /* Altura pantalla completa */
+                background-color: var(--bg-dark, #050505) !important; 
+                overflow: hidden;
+                border-bottom: 1px solid rgba(255, 255, 255, 0.05) !important;
+            }
+
+            .testimonials-hero .hero-glow {
+                display: block !important; 
+            }
+
+            section.testimonials-hero .hero-title {
+                color: #ffffff !important; 
+                text-shadow: 0 0 25px rgba(255, 255, 255, 0.2), 0 0 10px rgba(0, 180, 255, 0.3) !important; 
+                font-weight: 800;
+                font-size: clamp(3rem, 6vw, 4.5rem); /* Tipografía gigante y fluida */
+            }
+
+            section.testimonials-hero .hero-subtitle {
+                color: #e0e0e0 !important; 
+                font-size: 1.25rem;
+                line-height: 1.6;
+                text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9) !important;
+            }
+
+            /* --- INDICADOR DE SCROLL ANIMADO --- */
+            .scroll-indicator {
+                width: 100%;
+                text-align: center;
+                position: relative;
+                z-index: 2;
+            }
+
+            .scroll-indicator a {
+                display: inline-flex;
+                flex-direction: column;
+                align-items: center;
+                text-decoration: none;
+                color: var(--nova-cyan, #00b4ff);
+                transition: all 0.3s ease;
+            }
+
+            .scroll-indicator a:hover {
+                color: #fff;
+                filter: drop-shadow(0 0 8px rgba(0, 180, 255, 0.8));
+            }
+
+            .scroll-text {
+                font-size: 0.85rem;
+                text-transform: uppercase;
+                letter-spacing: 2px;
+                margin-bottom: 10px;
+                opacity: 0.7;
+            }
+
+            .scroll-arrow {
+                font-size: 1.5rem;
+                animation: bounce 2s infinite;
+            }
+
+            @keyframes bounce {
+                0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+                40% { transform: translateY(-15px); }
+                60% { transform: translateY(-7px); }
+            }
+
+            /* --- SECCIÓN DE TARJETAS (Intacta) --- */
+            .testimonials-section {
+                padding: 100px 20px;
+                background-color: #030303;
+                min-height: 50vh;
+            }
+
+            .testimonials-grid {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 35px;
+                max-width: 1200px;
+                margin: 0 auto;
+            }
+
+            .testimonial-card {
+                flex: 1 1 320px;
+                max-width: 380px;
+                background: linear-gradient(145deg, rgba(20, 20, 20, 0.9), rgba(5, 5, 5, 1));
+                border: 1px solid rgba(255, 255, 255, 0.05);
+                border-radius: 20px;
+                padding: 40px 30px;
+                display: flex;
+                flex-direction: column;
+                position: relative;
+                transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+                overflow: hidden; 
+                z-index: 1;
+            }
+
+            .testimonial-card::after {
+                content: '\f10d'; 
+                font-family: 'Font Awesome 6 Free';
+                font-weight: 900;
+                position: absolute;
+                top: -10px;
+                right: 10px;
+                font-size: 8rem;
+                color: rgba(255, 255, 255, 0.02);
+                z-index: -1;
+                transition: transform 0.4s ease, color 0.4s ease;
+            }
+
+            .testimonial-card:hover {
+                border-color: rgba(0, 180, 255, 0.3);
+                transform: translateY(-8px);
+                box-shadow: 0 15px 40px rgba(0, 180, 255, 0.15); 
+            }
+
+            .testimonial-card:hover::after {
+                color: rgba(0, 180, 255, 0.04);
+                transform: scale(1.1) rotate(5deg);
+            }
+
+            .quote-icon {
+                font-size: 2.5rem;
+                background: var(--gradient-nova, linear-gradient(90deg, #00b4ff, #8a2be2));
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                margin-bottom: 20px;
+                opacity: 0.8;
+            }
+
+            .testimonial-text {
+                color: #e0e0e0; 
+                font-size: 1.05rem;
+                line-height: 1.7;
+                font-style: italic;
+                margin-bottom: 30px;
+                flex-grow: 1; 
+            }
+
+            .testimonial-author {
+                display: flex;
+                align-items: center;
+                gap: 15px;
+                border-top: 1px solid rgba(255, 255, 255, 0.05);
+                padding-top: 20px;
+            }
+
+            .author-avatar {
+                width: 55px;
+                height: 55px;
+                border-radius: 50%;
+                object-fit: cover;
+                border: 2px solid var(--nova-cyan, #00b4ff);
+                padding: 2px;
+                box-shadow: 0 0 10px rgba(0, 180, 255, 0.4); 
+            }
+
+            .author-info h4 {
+                color: #fff;
+                font-size: 1.05rem;
+                margin: 0 0 4px 0;
+                font-weight: 700;
+            }
+
+            .author-info span {
+                display: block;
+                color: var(--nova-cyan, #00b4ff);
+                font-size: 0.85rem;
+                font-weight: 600;
+            }
+
+            .stars {
+                color: #ffc107; 
+                font-size: 0.85rem;
+                margin-top: 5px;
+                display: flex;
+                gap: 3px;
+                filter: drop-shadow(0 0 5px rgba(255, 193, 7, 0.4)); 
+            }
+
+            /* --- CTA FINAL --- */
+            .cta-banner {
+                background: linear-gradient(135deg, rgba(15,15,15,0.9), rgba(5,5,5,1));
+                border: 1px solid rgba(138, 43, 226, 0.3);
+                border-radius: 30px;
+                padding: 80px 40px;
+                position: relative;
+                overflow: hidden;
+                box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+            }
+
+            .cta-banner::before {
+                content: '';
+                position: absolute;
+                top: -50%;
+                left: -50%;
+                width: 200%;
+                height: 200%;
+                background: radial-gradient(circle, rgba(138, 43, 226, 0.15) 0%, transparent 60%);
+                z-index: 0;
+                pointer-events: none;
+            }
+
+            .cta-banner-content {
+                position: relative;
+                z-index: 1;
+            }
+
+            .cta-banner-content h2 {
+                font-size: 2.2rem;
+                color: #fff;
+                font-weight: 800;
+                margin-bottom: 15px;
+            }
+
+            .cta-banner-content p {
+                color: #bbb;
+                font-size: 1.1rem;
+            }
+
+            .btn-large {
+                display: inline-flex;
+                align-items: center;
+                gap: 10px;
+                padding: 16px 40px;
+                font-size: 1.1rem;
+                font-weight: 800;
+                background: var(--gradient-nova, linear-gradient(90deg, #00b4ff, #8a2be2));
+                color: #fff;
+                text-decoration: none;
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+                border: none;
+            }
+
+            .btn-large:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 10px 30px rgba(138, 43, 226, 0.5);
+                color: #fff;
+            }

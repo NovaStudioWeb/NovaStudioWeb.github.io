@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "title": "Aura Stay",
+    "description": "Plataforma web integral para la gestión de reservas hoteleras directas. Diseño de lujo optimizado para eliminar comisiones de intermediarios.",
+    "image": "/assets/img/proyectos/logo_aurastay.webp",
+    "tags": ["Hotelería", "Web Informativa", "Reservas"],
+    "features": ["Reservas Directas", "UX/UI Premium"],
+    "link": "https://novastudioweb.github.io/AuraStay/",
+    "caselink": "/cases/caso-aura-stay/"
+  },
+  {
+    "id": 2,
+    "title": "HomeMadeRD",
+    "description": "Menú digital interactivo e identidad visual para negocio gastronómico. De PDFs estáticos a pedidos rápidos directo a WhatsApp.",
+    "image": "/assets/img/proyectos/logo_homemaderd.webp",
+    "tags": ["Menú Digital", "Restaurantes", "Branding"],
+    "features": ["Menú Interactivo", "Pedidos por WhatsApp"],
+    "link": "https://novastudioweb.github.io/HomeMadeRD/",
+    "caselink": "/cases/caso-home-made/"
+  },
+  {
+    "id": 3,
+    "title": "NovaCare",
+    "description": "Identidad visual completa y plataforma web para el sector salud. Interfaz limpia que transmite confianza y facilita el agendamiento.",
+    "image": "/assets/img/proyectos/logo_novacare.webp",
+    "tags": ["Salud", "Identidad Visual", "Web Informativa"],
+    "features": ["Identidad Visual", "Interfaz de Confianza"],
+    "link": "https://novastudioweb.github.io/NovaCare/",
+    "caselink": "/cases/caso-nova-care/"
+  },
+  {
+    "id": 4,
+    "title": "Rosa's Shop",
+    "description": "Marca y catálogo e-commerce para boutique de moda y perfumería. Experiencia móvil intuitiva con cierre de ventas por WhatsApp.",
+    "image": "/assets/img/proyectos/logo_rosashop.webp",
+    "tags": ["E-commerce", "Catálogo Digital", "Moda"],
+    "features": ["Ventas Online", "Diseño Elegante"],
+    "link": "https://novastudioweb.github.io/RosaShop/",
+    "caselink": "/cases/caso-rosas-shop/"
+  },
+  {
+    "id": 5,
+    "title": "Good Vibes RD",
+    "description": "Tienda virtual de moda urbana con catálogo dinámico y carrito inteligente conectado directamente a WhatsApp para automatizar pedidos.",
+    "image": "/assets/img/proyectos/logo_goodvibesrd.webp",
+    "tags": ["E-commerce", "Moda Urbana", "Smart Cart"],
+    "features": ["Catálogo Dinámico", "Checkout WhatsApp"],
+    "link": "https://novastudioweb.github.io/GoodVibesRD/",
+    "caselink": "/cases/caso-good-vibes/"
+  },
+  {
+    "id": 6,
+    "title": "Nova Games",
+    "description": "Plataforma web de alto rendimiento en Dark Mode con arquitectura modular, carga asíncrona y cabeceras de seguridad.",
+    "image": "/assets/img/proyectos/logo_novagames.webp",
+    "tags": ["Gaming", "Dark Mode", "Desarrollo Web"],
+    "features": ["Alto Rendimiento", "Arquitectura Modular"],
+    "link": "https://novastudioweb.github.io/NovaGames/",
+    "caselink": "/cases/caso-nova-games/"
+  }
+]

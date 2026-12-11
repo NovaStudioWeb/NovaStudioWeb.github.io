@@ -1,0 +1,215 @@
+/* =========================================
+   LEGAL.CSS - ESTILOS PARA PRIVACIDAD Y TÉRMINOS
+   ========================================= */
+
+/* --- FULL-SCREEN HERO --- */
+.legal-hero {
+    position: relative;
+    /* Cambiamos el padding fijo por min-height: 100vh para ocupar toda la pantalla */
+    min-height: 100vh;
+    background-color: var(--bg-dark);
+    overflow: hidden;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.legal-hero .hero-title {
+    color: #ffffff; 
+    text-shadow: 0 0 25px rgba(255, 255, 255, 0.2), 0 0 10px rgba(0, 180, 255, 0.3); 
+    font-size: clamp(3rem, 6vw, 4.5rem); /* Título más grande y fluido para el 100vh */
+}
+
+.legal-hero .hero-subtitle {
+    color: #e0e0e0; 
+    font-size: 1.25rem; /* Un poco más grande para llenar el espacio */
+    line-height: 1.6;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.9); 
+}
+
+/* --- INDICADOR DE SCROLL ANIMADO --- */
+.scroll-indicator {
+    width: 100%;
+    text-align: center;
+    position: relative;
+    z-index: 2;
+}
+
+.scroll-indicator a {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: var(--nova-cyan, #00b4ff);
+    transition: all 0.3s ease;
+}
+
+.scroll-indicator a:hover {
+    color: #fff;
+    filter: drop-shadow(0 0 8px rgba(0, 180, 255, 0.8));
+}
+
+.scroll-text {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    opacity: 0.7;
+}
+
+.scroll-arrow {
+    font-size: 1.5rem;
+    animation: bounce 2s infinite; /* Llama a la animación de rebote */
+}
+
+/* Animación de Rebote (Keyframes) */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-15px);
+    }
+    60% {
+        transform: translateY(-7px);
+    }
+}
+.legal-content-section {
+    background-color: #030303;
+    padding: 80px 20px;
+}
+
+.legal-container {
+    max-width: 800px; /* Ancho ideal para lectura sin cansar la vista */
+    margin: 0 auto;
+}
+
+.legal-block {
+    margin-bottom: 45px;
+    /* --- NUEVO: Estilo de tarjeta para los bloques --- */
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 30px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.legal-block:hover {
+    /* --- NUEVO: Sutil elevación al pasar el mouse --- */
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+.legal-block h2 {
+    color: #ffffff;
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    /* --- NUEVO: Ícono al lado del título --- */
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Color para los iconos (se añaden en el HTML) */
+.legal-block h2 i {
+    color: var(--nova-cyan);
+    font-size: 1.2rem;
+}
+
+.legal-block p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    margin-bottom: 15px;
+}
+
+.legal-block ul {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    line-height: 1.8;
+    padding-left: 20px;
+}
+
+.legal-block ul li {
+    margin-bottom: 10px;
+}
+
+.legal-block strong {
+    color: var(--nova-cyan);
+    font-weight: 600;
+}
+
+.legal-contact {
+    background: linear-gradient(145deg, rgba(15, 15, 15, 0.8), rgba(5, 5, 5, 0.9));
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 40px;
+    text-align: center;
+    margin-top: 60px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Efecto de luz difuminada de fondo */
+.legal-contact::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(138, 43, 226, 0.08) 0%, transparent 60%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.legal-contact > * {
+    position: relative;
+    z-index: 1;
+}
+
+.legal-contact h3 {
+    color: #fff;
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+}
+
+.legal-contact p {
+    color: var(--text-muted);
+    margin-bottom: 25px;
+}
+
+/* =========================================
+   Estilo mejorado para el botón CTA en legales
+   ========================================= */
+.legal-contact .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px; /* Separación perfecta entre texto e icono */
+    background: transparent; 
+    color: #ffffff;
+    padding: 15px 35px; /* Le da cuerpo y lo hace ver como un botón real */
+    border-radius: 50px; 
+    border: 2px solid var(--nova-cyan, #00b4ff); /* Borde de color cyan */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.legal-contact .btn-outline:hover {
+    background: rgba(0, 180, 255, 0.15); /* Relleno luminoso al pasar el mouse */
+    box-shadow: 0 0 25px rgba(0, 180, 255, 0.4); /* Resplandor neón */
+    transform: translateY(-3px); /* Efecto de elevación */
+    color: #ffffff;
+}
+
+.legal-contact .btn-outline i {
+    font-size: 1.2rem; /* Hace que el logo de WhatsApp destaque un poquito más */
+}

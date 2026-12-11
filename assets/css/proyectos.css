@@ -1,0 +1,340 @@
+/* =========================================
+   PROJECTS.CSS - PORTAFOLIO NOVA STUDIO
+   ========================================= */
+
+/* --- 1. CABECERA --- */
+/* === CABECERA DE PÁGINAS INTERNAS === */
+.page-header {
+    background-image: linear-gradient(to bottom, rgba(5,5,5,0.7), rgba(5,5,5,0.95)), url('/assets/img/servicios-hero.webp');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    display: flex;
+    flex-direction: column; 
+    align-items: center;    
+    justify-content: center; 
+    text-align: center;     
+    min-height: 40vh;       /* Usamos vh para mejor responsividad */
+    padding: 80px 20px 40px;
+    width: 100%;            
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.section-container {
+    width: 100%;
+    max-width: 900px;       
+    margin: 0 auto;         
+}
+
+.page-title {
+    margin-bottom: 20px;
+    font-size: clamp(2.5rem, 5vw, 3.5rem); /* Tipografía fluida: Se adapta al tamaño de pantalla */
+    font-weight: 800;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(0, 180, 255, 0.3); /* Resplandor premium */
+}
+
+.page-subtitle {
+    font-size: 1.1rem;
+    max-width: 700px;       
+    margin: 0 auto;         
+    color: var(--text-muted, #b3b3b3);
+    line-height: 1.6;
+}
+
+
+/* --- 2. GRID DE PROYECTOS (Tarjetas Premium) --- */
+.projects-gallery {
+    padding: 80px 20px;
+    background-color: var(--bg-dark, #050505);
+}
+
+/* 1. ROMPEMOS LA PARED INVISIBLE (Agrega esto justo debajo de .projects-gallery) */
+.projects-gallery .section-container {
+    max-width: 1300px; /* Le damos permiso a la galería de usar toda la pantalla */
+}
+
+/* 2. EL GRID */
+.projects-featured-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center; 
+    align-items: stretch; 
+    gap: 30px; 
+    width: 100%; /* Toma todo el espacio del contenedor nuevo */
+    margin: 0 auto;
+}
+
+/* 3. LA TARJETA CON LA MATEMÁTICA EXACTA */
+.project-item-premium {
+    /* Matemática perfecta: 100% dividido en 3, menos los 2 huecos de 30px repartidos (20px) */
+    flex: 0 0 calc(33.333% - 20px); 
+    min-width: 290px; 
+    max-width: 400px; 
+    
+    /* Tu estilo intacto: */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    background: linear-gradient(145deg, rgba(20, 20, 20, 0.9), rgba(5, 5, 5, 1));
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 25px;
+    border-radius: 20px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+}
+
+/* Neutralizamos los códigos antiguos de zig-zag sin eliminarlos para evitar fallos */
+.project-item-premium:nth-child(even),
+.project-item-premium.row-reverse {
+    grid-template-columns: none;
+}
+.project-item-premium:nth-child(even) .project-visual,
+.project-item-premium.row-reverse .project-visual {
+    order: 0;
+}
+
+.project-item-premium:hover {
+    background: rgba(255, 255, 255, 0.03);
+    border-color: var(--nova-cyan, #00b4ff);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 40px rgba(0, 180, 255, 0.15); /* Glow Cyan */
+}
+
+/* --- VISUALES E IMÁGENES CORREGIDAS (Unificamos clases nuevas y viejas) --- */
+.card-visual, .project-visual {
+    position: relative;
+    width: 100%;
+    height: 280px; 
+    overflow: hidden;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #151515 0%, #050505 100%); 
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 255, 255, 0.03);
+}
+
+.card-visual img, .project-visual img {
+    width: 85%; 
+    height: 85%;
+    object-fit: contain; /* Evita recortes en el mockup */
+    object-position: center; 
+    transition: transform 0.6s ease;
+    filter: drop-shadow(0 15px 25px rgba(0,0,0,0.6));
+}
+
+.project-item-premium:hover .card-visual img,
+.project-item-premium:hover .project-visual img {
+    transform: scale(1.08) translateY(-5px); 
+}
+
+/* --- BADGES (Unificamos clases viejas y nuevas) --- */
+.card-tags, .project-badges {
+    position: absolute;
+    bottom: 12px;
+    left: 15px;
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    z-index: 2; 
+}
+
+.badge-tech {
+    background: rgba(0, 0, 0, 0.85);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    border: 1px solid rgba(0, 180, 255, 0.2); 
+    color: #fff;
+    font-size: 0.65rem; 
+    padding: 5px 12px;
+    border-radius: 50px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-weight: 700;
+}
+
+
+/* --- Detalles del Proyecto --- */
+.project-details, .card-body {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Empuja los botones hacia abajo si sobra espacio */
+}
+
+.project-details h3, .card-body h3 {
+    font-size: 1.4rem; /* Ajustado de 2.2rem para que encaje en la tarjeta */
+    color: #fff;
+    margin-bottom: 12px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.project-details p, .card-body p {
+    color: var(--text-muted, #aaa);
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+/* Features del proyecto (Si decides usarlos) */
+.project-features {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.project-features span {
+    color: #ddd;
+    font-weight: 500;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.project-features i {
+    color: var(--nova-cyan, #00b4ff);
+    font-size: 0.9rem;
+}
+
+
+/* --- BOTÓN VER CASO DE ÉXITO --- */
+.card-actions {
+    margin-top: auto; /* Mantiene los botones alineados al fondo */
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.btn-project-more {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: rgba(0, 180, 255, 0.05);
+    border: 1px solid rgba(0, 180, 255, 0.2);
+    border-radius: 8px;
+    color: var(--nova-cyan, #00b4ff);
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: var(--transition);
+}
+
+.btn-project-more i {
+    font-size: 0.9rem;
+    transition: transform 0.3s ease;
+}
+
+.btn-project-more:hover {
+    background: var(--gradient-nova, linear-gradient(90deg, #00b4ff, #8a2be2));
+    color: #fff;
+    border-color: transparent;
+    box-shadow: 0 5px 15px rgba(0, 180, 255, 0.3);
+}
+
+.btn-project-more:hover i {
+    transform: translate(3px, -3px); 
+}
+
+
+/* --- 3. ARREGLO PARA EL CTA DE PROYECTOS --- */
+.cta-services-section {
+    padding-bottom: 100px;
+    padding-left: 20px;
+    padding-right: 20px;
+    background-color: var(--bg-dark, #050505);
+}
+
+.cta-banner {
+    background: linear-gradient(135deg, rgba(15,15,15,0.9), rgba(5,5,5,1));
+    border: 1px solid rgba(138, 43, 226, 0.2);
+    border-radius: 30px;
+    padding: 80px 40px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* Efecto resplandor en la caja del CTA */
+.cta-banner::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(138, 43, 226, 0.1) 0%, transparent 50%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.cta-banner-content.text-center {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.cta-banner-content h2 {
+    font-size: 2.2rem;
+    color: #fff;
+    margin-bottom: 15px;
+    font-weight: 800;
+}
+
+.cta-action {
+    display: flex;
+    justify-content: center; 
+    margin-top: 35px;
+    width: 100%;
+}
+
+.btn-large {
+    padding: 16px 40px;
+    font-size: 1.05rem;
+    font-weight: 800;
+    border-radius: 50px; /* Estilo pastilla */
+    background: var(--gradient-nova, linear-gradient(90deg, #00b4ff, #8a2be2));
+    color: #fff;
+    text-decoration: none;
+    display: inline-flex; 
+    align-items: center;
+    gap: 12px;
+    transition: var(--transition);
+}
+
+.btn-large:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 30px rgba(138, 43, 226, 0.5);
+    color: #fff;
+}
+
+
+/* --- RESPONSIVO MÓVILES --- */
+@media (max-width: 768px) {
+    .page-header {
+        min-height: 35vh;
+        padding-top: 100px; /* Por si el header fijo estorba */
+    }
+    
+    .cta-banner {
+        padding: 50px 20px;
+        border-radius: 20px;
+    }
+    
+    .cta-banner-content h2 {
+        font-size: 1.8rem;
+    }
+
+    .btn-large {
+        width: 100%;
+        justify-content: center;
+    }
+}

@@ -1,0 +1,120 @@
+# ----------------------------------------------------------------------
+# 1. Configuración de Errores Personalizados
+# ----------------------------------------------------------------------
+# Redirige a una página de error 404 si el archivo no existe
+ErrorDocument 404 /404.html
+
+# ----------------------------------------------------------------------
+# 2. Forzar HTTPS (Seguridad)
+# ----------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{HTTPS} off
+    RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 3. Enrutamiento Especial y URLs Limpias (Sin extensión .html)
+# ----------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    
+    # A) Rutas limpias personalizadas para las páginas legales del Footer
+    RewriteRule ^privacy/?$ /assets/pages/footer/privacy.html [L,NC]
+    RewriteRule ^terminos/?$ /assets/pages/footer/terms.html [L,NC]
+    RewriteRule ^faq/?$ /assets/pages/footer/faq.html [L,NC]
+
+    # B) Regla general: Eliminar la extensión .html de las páginas normales
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}\.html -f
+    RewriteRule ^(.*)$ $1.html [NC,L]
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 4. Configuración de CORS (Importante para Fetch)
+# ----------------------------------------------------------------------
+# Permite que los recursos sean llamados internamente sin bloqueos
+<IfModule mod_headers.c>
+    <FilesMatch "\.(html|php|js|css|json|png|jpg|jpeg|gif|svg|ico)$">
+        Header set Access-Control-Allow-Origin "*"
+    </FilesMatch>
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 5. Cache de Navegador (Optimización de Velocidad)
+# ----------------------------------------------------------------------
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresDefault "access plus 1 month"
+    
+    # Imágenes
+    ExpiresByType image/jpg "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    
+    # CSS y JS
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 6. Compresión GZIP
+# ----------------------------------------------------------------------
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css application/javascript application/json
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 7. Seguridad: Ocultar listado de directorios
+# ----------------------------------------------------------------------
+Options -Indexes
+
+# ----------------------------------------------------------------------
+# 8. Cabeceras de Seguridad Avanzadas
+# ----------------------------------------------------------------------
+<IfModule mod_headers.c>
+    # Previene que la web sea embebida en iframes de otros sitios
+    Header set X-Frame-Options "SAMEORIGIN"
+    # Evita que el navegador adivine el tipo de archivo (MIME Sniffing)
+    Header set X-Content-Type-Options "nosniff"
+    # Política de Referencia: protege la privacidad de tus usuarios
+    Header set Referrer-Policy "no-referrer-when-downgrade"
+    # Protección contra XSS moderna
+    Header set X-XSS-Protection "1; mode=block"
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 9. Actualización de Cache (WebP y JSON)
+# ----------------------------------------------------------------------
+<IfModule mod_expires.c>
+    # Añade estas líneas dentro de tu sección 5 (IfModule mod_expires.c)
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType application/json "access plus 0 seconds" 
+    # El JSON se pone en 0 para que los cambios en proyectos.json se vean de inmediato
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 10. Forzar Codificación UTF-8
+# ----------------------------------------------------------------------
+AddDefaultCharset UTF-8
+<IfModule mod_mime.c>
+    AddCharset UTF-8 .html .css .js .json .xml
+</IfModule>
+
+# ----------------------------------------------------------------------
+# 11. Bloquear acceso a archivos sensibles
+# ----------------------------------------------------------------------
+<Files ".htaccess">
+    Order allow,deny
+    Deny from all
+</Files>
+
+# ----------------------------------------------------------------------
+# 12. Deshabilitar ETags
+# ----------------------------------------------------------------------
+FileETag None
+<IfModule mod_headers.c>
+    Header unset ETag
+</IfModule>

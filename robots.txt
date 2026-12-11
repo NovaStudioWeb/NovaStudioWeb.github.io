@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /gracias
+Disallow: /404
+
+Sitemap: https://novastudioweb.github.io/sitemap.xml

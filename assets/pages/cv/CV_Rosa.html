@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CV de Rosa Maria Abreu Veloz - Co-Fundadora y Desarrolladora Full Stack especializada en UX, Diseño de Interfaces y Desarrollo Web con Bootstrap 5, HTML5/CSS3.">
+    <meta name="author" content="Rosa Maria Abreu Veloz">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#0f172a">
+
+    <link rel="canonical" href="https://novastudioweb.github.io/assets/pages/cv/CV_Rosa.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://novastudioweb.github.io/assets/pages/cv/CV_Rosa.html">
+    <meta property="og:title" content="CV - Rosa Maria Abreu Veloz | Co-Fundadora & Desarrolladora Full Stack">
+    <meta property="og:description" content="Fusiono el desarrollo Full Stack con visión experta en UX y gestión operativa. Especializada en productos digitales de extremo a extremo.">
+    <meta property="og:image" content="https://novastudioweb.github.io/assets/img/logo_removed.webp">
+
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://novastudioweb.github.io/assets/pages/cv/CV_Rosa.html">
+    <meta property="twitter:title" content="CV - Rosa Maria Abreu Veloz | Co-Fundadora & Desarrolladora Full Stack">
+    <meta property="twitter:description" content="Fusiono el desarrollo Full Stack con visión experta en UX y gestión operativa.">
+    <meta property="twitter:image" content="https://novastudioweb.github.io/assets/img/logo_removed.webp">
+
+    <link rel="icon" type="image/x-icon" href="../../assets/img/logo_removed.ico">
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/img/logo_removed.webp">
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/img/logo_removed.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../../assets/img/logo_removed.png">
+    <link rel="manifest" href="../../assets/site.webmanifest">
+
+<title>Rosa Maria Abreu Veloz | Co-fundadora & Creative Director en Nova Studio Web - Diseño & UX/UI</title>
+</head>
+    <style>
+        /* --- VARIABLES DE COLOR (Púrpura Theme) --- */
+        :root {
+            --bg-color: #0f172a;
+            --paper-color: #1e1b2e;
+            --text-main: #f3e8ff;
+            --text-muted: #a5b4fc;
+            --text-body: #e9d5ff;
+
+            /* LA PALETA DE ROSA */
+            --accent: #c084fc;
+            --accent-glow: #d8b4fe;
+            --accent-pink: #f472b6;
+            --border: #312e81;
+        }
+
+        /* --- ESTILOS GENERALES --- */
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            margin: 0;
+            padding: 40px 20px;
+            line-height: 1.6;
+        }
+
+        .cv-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--paper-color);
+            padding: 50px;
+            border-radius: 12px;
+            box-shadow: 0 10px 40px rgba(126, 34, 206, 0.15);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            min-height: 90vh;
+        }
+
+        /* --- HEADER CORREGIDO --- */
+        header {
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 30px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .header-info {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .header-info h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            line-height: 1.1;
+        }
+
+        .header-info h2 {
+            margin: 8px 0 0 0;
+            font-size: 1.3rem;
+            background: -webkit-linear-gradient(45deg, var(--accent), var(--accent-pink));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        /* --- CONTACTO ARREGLADO --- */
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: var(--text-muted);
+        }
+
+        .contact-item a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+
+        .contact-item a:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+            border-radius: 2px;
+        }
+
+        .icon {
+            font-style: normal;
+            color: var(--accent);
+            width: 20px;
+            text-align: center;
+            display: inline-block;
+        }
+
+        /* --- SECCIONES --- */
+        section {
+            margin-bottom: 35px;
+        }
+
+        h3.section-title {
+            font-size: 0.95rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: var(--accent);
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        /* --- EXPERIENCIA --- */
+        .job-item {
+            margin-bottom: 30px;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+        }
+
+        .job-title {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: #fff;
+        }
+
+        .company {
+            color: var(--accent);
+            text-shadow: 0 0 10px rgba(192, 132, 252, 0.2);
+        }
+
+        .job-date {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            font-style: italic;
+        }
+
+        ul {
+            margin: 0;
+            padding-left: 20px;
+            margin-bottom: 10px;
+        }
+
+        li {
+            margin-bottom: 6px;
+            color: var(--text-body);
+            opacity: 0.9;
+            font-size: 0.95rem;
+        }
+
+        /* BOTÓN DE PROYECTO */
+        .project-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.8rem;
+            text-decoration: none;
+            color: var(--accent);
+            border: 1px solid var(--border);
+            padding: 5px 12px;
+            border-radius: 4px;
+            background-color: rgba(49, 46, 129, 0.3);
+            transition: all 0.2s ease;
+            margin-top: 5px;
+        }
+
+        .project-btn:hover {
+            border-color: var(--accent);
+            background-color: rgba(192, 132, 252, 0.1);
+            transform: translateY(-2px);
+            box-shadow: 0 0 10px rgba(192, 132, 252, 0.2);
+        }
+
+        .project-btn:focus {
+            outline: 2px solid var(--accent);
+            outline-offset: 2px;
+        }
+
+        /* --- SKILLS --- */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-category h4 {
+            margin: 0 0 10px 0;
+            font-size: 1rem;
+            color: var(--accent-glow);
+        }
+
+        .skill-tag {
+            display: inline-block;
+            background: rgba(192, 132, 252, 0.1);
+            color: var(--accent);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            margin-right: 5px;
+            margin-bottom: 5px;
+            border: 1px solid rgba(192, 132, 252, 0.2);
+        }
+
+        /* Destacado especial para Diseño */
+        .skill-tag.design {
+            background: rgba(244, 114, 182, 0.1);
+            color: var(--accent-pink);
+            border-color: rgba(244, 114, 182, 0.2);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            margin-top: auto;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+        }
+
+        footer p {
+            margin: 5px 0;
+        }
+
+        /* --- UI PRINT BTN --- */
+        .print-btn-container {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .print-btn {
+            background-color: var(--accent);
+            color: #0f172a;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(192, 132, 252, 0.4);
+            transition: 0.3s;
+        }
+
+        .print-btn:hover {
+            background-color: #fff;
+            transform: translateY(-2px);
+        }
+
+        .print-btn:focus {
+            outline: 2px solid #fff;
+            outline-offset: 2px;
+        }
+
+        /* --- MODO IMPRESIÓN --- */
+        @media print {
+            body {
+                background-color: #fff;
+                color: #000;
+                padding: 0;
+            }
+            .cv-container {
+                box-shadow: none;
+                border: none;
+                width: 100%;
+                max-width: 100%;
+                margin: 0;
+                padding: 0;
+                background-color: #fff;
+                display: block;
+            }
+            .print-btn-container, .project-btn {
+                display: none;
+            }
+
+            :root {
+                --text-main: #000;
+                --text-muted: #333;
+                --accent: #000;
+                --border: #ccc;
+                --accent-glow: #000;
+                --accent-pink: #000;
+                --text-body: #333;
+            }
+            .header-info h1, h3.section-title, .job-title, .header-info h2 {
+                color: #000;
+                -webkit-text-fill-color: initial;
+                background: none;
+            }
+            h3.section-title {
+                border-bottom: 2px solid #000;
+            }
+            .skill-tag {
+                border: 1px solid #000;
+                color: #000;
+                background: none;
+            }
+            a {
+                text-decoration: none;
+                color: #000;
+            }
+            .contact-item {
+                justify-content: flex-start;
+            }
+            header, .contact-info, footer {
+                text-align: left;
+            }
+            footer {
+                border-top: 1px solid #000;
+                margin-top: 30px;
+            }
+        }
+
+        /* --- RESPONSIVE (Móvil) --- */
+        @media (max-width: 700px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+            }
+
+            .contact-info {
+                align-items: center;
+                width: 100%;
+            }
+
+            .contact-item {
+                justify-content: center;
+            }
+
+            .cv-container {
+                padding: 30px 20px;
+            }
+
+            .header-info h1 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="Print-btn-container">
+        <button onclick="window.print()" class="print-btn" aria-label="Guardar CV como PDF o imprimir">Guardar como PDF / Imprimir</button>
+    </div>
+
+    <div class="cv-container">
+        <header>
+            <div class="header-info">
+                <h1>Rosa Maria Abreu Veloz</h1>
+                <h2>Co-Fundadora / Desarrolladora Full Stack</h2>
+            </div>
+            <address class="contact-info">
+                <div class="contact-item">
+                    <span class="icon" aria-hidden="true">&#128205;</span>
+                    <span>Invivienda, Santo Domingo Este, RD</span>
+                </div>
+                <div class="contact-item">
+                    <span class="icon" aria-hidden="true">&#9993;</span>
+                    <a href="/cdn-cgi/l/email-protection#d796b5a5b2a281b2bbb8ad85b8a4b69ab6a5beb697b0bab6bebbf9b4b8ba"><span class="__cf_email__" data-cfemail="9cddfeeef9e9caf9f0f3e6cef3effdd1fdeef5fddcfbf1fdf5f0b2fff3f1">[email&#160;protected]</span></a>
+                </div>
+                <div class="contact-item">
+                    <span class="icon" aria-hidden="true">&#128222;</span>
+                    <a href="tel:+18299704445">+1 (829) 970-4445</a>
+                </div>
+                <div class="contact-item">
+                    <span class="icon" aria-hidden="true">&#127760;</span>
+                    <a href="https://novastudioweb.github.io/" target="_blank" rel="noopener noreferrer">novastudioweb.github.io</a>
+                </div>
+            </address>
+        </header>
+
+        <main>
+            <section aria-labelledby="perfil-title">
+                <h3 class="section-title" id="perfil-title">Perfil Profesional</h3>
+                <p>
+                    Fusiono el desarrollo Full Stack con una visión experta en UX y gestión operativa. Me especializo en construir productos digitales de extremo a extremo, traduciendo necesidades técnicas en interfaces funcionales y estéticas. Enfocada en la calidad, la eficiencia administrativa y la creación de experiencias que conectan con el usuario final.
+                </p>
+            </section>
+
+            <section aria-labelledby="habilidades-title">
+                <h3 class="section-title" id="habilidades-title">Habilidades Técnicas & Creativas</h3>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <h4>Desarrollo Full Stack & UX</h4>
+                        <span class="skill-tag">JavaScript / Node.js</span>
+                        <span class="skill-tag">Bases de Datos (SQL/NoSQL)</span>
+                        <span class="skill-tag">HTML5 / CSS3</span>
+                        <span class="skill-tag">Bootstrap 5</span>
+                        <span class="skill-tag design">Figma / Adobe XD</span>
+                        <span class="skill-tag design">Diseño de Interfaces</span>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>Gestión & Operaciones</h4>
+                        <span class="skill-tag">Administración de Proyectos</span>
+                        <span class="skill-tag">Control de Calidad (QA)</span>
+                        <span class="skill-tag">Gestión Financiera (Excel)</span>
+                        <span class="skill-tag">Atención al Cliente</span>
+                        <span class="skill-tag">Estrategia de Negocio</span>
+                    </div>
+
+                    <div class="skill-category">
+                        <h4>Herramientas</h4>
+                        <span class="skill-tag">Microsoft Office Suite</span>
+                        <span class="skill-tag">Canva / Photoshop</span>
+                        <span class="skill-tag">WhatsApp Business API</span>
+                        <span class="skill-tag">Git & GitHub</span>
+                    </div>
+                </div>
+            </section>
+
+            <section aria-labelledby="experiencia-title">
+                <h3 class="section-title" id="experiencia-title">Experiencia Profesional & Proyectos</h3>
+
+                <article class="job-item">
+                    <div class="job-header">
+                        <div>
+                            <span class="job-title">Co-Fundadora & Lead Designer</span> — <span class="company">Nova Studio Web</span>
+                        </div>
+                        <span class="job-date">Ene 2026 – Presente</span>
+                    </div>
+                    <ul>
+                        <li>Dirección creativa y diseño de la identidad visual para proyectos web, asegurando coherencia de marca y usabilidad.</li>
+                        <li>Maquetación Frontend (HTML/CSS) colaborativa, enfocada en los detalles estéticos y la adaptabilidad móvil.</li>
+                        <li>Gestión administrativa de la agencia, incluyendo relación con clientes y planificación de entregas.</li>
+                    </ul>
+                    <a href="https://novastudioweb.github.io/" target="_blank" rel="noopener noreferrer" class="project-btn" aria-label="Ver sitio web de Nova Studio Web">
+                        <span aria-hidden="true">&#128279;</span> Ver Sitio Web
+                    </a>
+                </article>
+
+                <article class="job-item">
+                    <div class="job-header">
+                        <div>
+                            <span class="job-title">Especialista UI/UX & Frontend</span> — <span class="company">Aura Stay</span>
+                        </div>
+                        <span class="job-date">Feb 2026 – Presente</span>
+                    </div>
+                    <ul>
+                        <li>Diseño de la experiencia de usuario (UX) para la plataforma de hospitalidad, optimizando el flujo de navegación.</li>
+                        <li>Implementación de estilos visuales modernos y accesibles utilizando Bootstrap 5.</li>
+                        <li>Pruebas de calidad (QA) visual para garantizar una presentación impecable en diferentes dispositivos.</li>
+                    </ul>
+                </article>
+
+                <article class="job-item">
+                    <div class="job-header">
+                        <div>
+                            <span class="job-title">Co-Fundadora & Directora Administrativa</span> — <span class="company">NovaCare</span>
+                        </div>
+                        <span class="job-date">Oct 2025 – Presente</span>
+                    </div>
+                    <ul>
+                        <li>Liderazgo en la gestión operativa y logística del negocio, asegurando la eficiencia en la cadena de suministro.</li>
+                        <li>Supervisión de la identidad de marca en redes sociales y estrategias de comunicación visual.</li>
+                        <li>Control administrativo y financiero mediante herramientas de análisis de datos para maximizar la rentabilidad.</li>
+                    </ul>
+                </article>
+            </section>
+
+            <section aria-labelledby="educacion-title">
+                <h3 class="section-title" id="educacion-title">Educación</h3>
+
+                <article class="job-item">
+                    <div class="job-header">
+                        <span class="job-title">Diseño Digital & Desarrollo Frontend (Autodidacta)</span>
+                        <span class="job-date">2024 - Presente</span>
+                    </div>
+                    <div style="color: var(--accent); margin-bottom: 5px; font-weight: 500;">Formación Continua</div>
+                    <ul>
+                        <li>Especialización en principios de diseño centrado en el usuario y herramientas de prototipado (Figma/Canva).</li>
+                        <li>Aprendizaje práctico de tecnologías web (HTML, CSS, Bootstrap) aplicado a proyectos comerciales reales.</li>
+                        <li>Capacitación en gestión de negocios digitales y administración de recursos.</li>
+                    </ul>
+                </article>
+
+                <article class="job-item">
+                    <div class="job-header">
+                        <span class="job-title">Desarrollador Web Full Stack (Talento Digital)</span>
+                        <span class="job-date">2025 - Presente</span>
+                    </div>
+                    <div style="color: var(--accent); margin-bottom: 5px; font-weight: 500;">Especialización Técnica</div>
+                    <ul>
+                        <li>Desarrollo de aplicaciones robustas integrando lógica de servidor (Backend) e interfaces dinámicas (Frontend).</li>
+                        <li>Implementación de arquitecturas modernas y manejo de bases de datos para soluciones escalables.</li>
+                        <li>Aplicación de metodologías ágiles y control de versiones para el desarrollo colaborativo de software.</li>
+                    </ul>
+                </article>
+
+                <article class="job-item">
+                    <div class="job-header">
+                        <span class="job-title">Técnico Superior En Desarrollo de Software (ITSC)</span>
+                        <span class="job-date">2022 - Presente</span>
+                    </div>
+                    <div style="color: var(--accent); margin-bottom: 5px; font-weight: 500;">Educación Superior</div>
+                    <ul>
+                        <li>Formación académica en fundamentos de computación, estructuras de datos y algoritmos.</li>
+                        <li>Análisis y diseño de sistemas orientado a resolver requerimientos técnicos complejos.</li>
+                        <li>Desarrollo de competencias en programación orientada a objetos y gestión de ciclos de vida de software.</li>
+                    </ul>
+                </article>
+            </section>
+        </main>
+
+        <footer>
+            <p>Diseñado y Desarrollado por Omerli Liranzo y Rosa Abreu.</p>
+            <p>&copy; 2026 Nova Studio Web. Todos los derechos reservados.</p>
+        </footer>
+
+    </div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script></body>
+</html>

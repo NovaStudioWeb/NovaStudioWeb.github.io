@@ -5,26 +5,22 @@
 ErrorDocument 404 /404.html
 
 # ----------------------------------------------------------------------
-# 2. Forzar HTTPS (Seguridad)
+# 2. Forzar HTTPS en producción (ignora localhost / 127.0.0.1)
 # ----------------------------------------------------------------------
 <IfModule mod_rewrite.c>
     RewriteEngine On
+    RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
     RewriteCond %{HTTPS} off
     RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
 </IfModule>
 
 # ----------------------------------------------------------------------
-# 3. Enrutamiento Especial y URLs Limpias (Sin extensión .html)
+# 3. URLs Limpias (Sin extensión .html)
 # ----------------------------------------------------------------------
 <IfModule mod_rewrite.c>
     RewriteEngine On
-    
-    # A) Rutas limpias personalizadas para las páginas legales del Footer
-    RewriteRule ^privacy/?$ /assets/pages/footer/privacy.html [L,NC]
-    RewriteRule ^terminos/?$ /assets/pages/footer/terms.html [L,NC]
-    RewriteRule ^faq/?$ /assets/pages/footer/faq.html [L,NC]
 
-    # B) Regla general: Eliminar la extensión .html de las páginas normales
+    # Eliminar la extensión .html de las páginas normales
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME}\.html -f
     RewriteRule ^(.*)$ $1.html [NC,L]
@@ -35,7 +31,7 @@ ErrorDocument 404 /404.html
 # ----------------------------------------------------------------------
 # Permite que los recursos sean llamados internamente sin bloqueos
 <IfModule mod_headers.c>
-    <FilesMatch "\.(html|php|js|css|json|png|jpg|jpeg|gif|svg|ico)$">
+    <FilesMatch "\.(html|js|css|json|png|jpg|jpeg|webp|gif|svg|ico)$">
         Header set Access-Control-Allow-Origin "*"
     </FilesMatch>
 </IfModule>
@@ -104,12 +100,11 @@ AddDefaultCharset UTF-8
 </IfModule>
 
 # ----------------------------------------------------------------------
-# 11. Bloquear acceso a archivos sensibles
+# 11. Bloquear acceso a archivos sensibles y ocultos
 # ----------------------------------------------------------------------
-<Files ".htaccess">
-    Order allow,deny
-    Deny from all
-</Files>
+<FilesMatch "^\.">
+    Require all denied
+</FilesMatch>
 
 # ----------------------------------------------------------------------
 # 12. Deshabilitar ETags

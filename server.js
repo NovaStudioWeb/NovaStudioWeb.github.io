@@ -34,6 +34,10 @@ const BLOCKED_FILES = new Set([
   '/.env',
   '/.env.example',
   '/admin/.admin-cred.json',
+  '/admin/.admin-php-cred.json',
+  '/admin/.admin-secret',
+  '/admin/.htaccess',
+  '/admin/api.php',
 ]);
 
 app.use(express.json({ limit: '1mb' }));
@@ -252,10 +256,8 @@ function buildCaseHtml(payload) {
     mockupImage,
     solutionParagraph1,
     solutionParagraph2,
-    feature1Icon,
     feature1Title,
     feature1Desc,
-    feature2Icon,
     feature2Title,
     feature2Desc,
     ctaTitle,
@@ -270,141 +272,130 @@ function buildCaseHtml(payload) {
     whatsappMessage ||
       `¡Hola! Vi el caso de ${clientName} y me interesa desarrollar un proyecto similar para mi negocio.`
   )}`;
-
-  const safeIcon = (icon) => (/^fa-(solid|brands|regular)\s+fa-[a-z0-9-]+$/i.test(icon) ? icon : 'fa-solid fa-star');
+  const heroHeading = [heroTitlePrefix, heroTitleGradient].filter(Boolean).join(' ').trim() || clientName;
 
   return `<!doctype html>
 <html lang="es">
-    <head>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <title>Caso de Éxito: ${escapeHtml(clientName)} | Nova Studio Web</title>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Caso de Éxito: ${escapeHtml(clientName)} | Nova Studio Web</title>
 
-        <meta name="author" content="Nova Studio Web" />
-        <meta name="description" content="${escapeHtml(heroSubtitle)}" />
-        <meta name="keywords" content="${escapeHtml(clientName)}, ${escapeHtml(sectorBadge)}, diseño web RD, casos de éxito Nova Studio Web" />
+    <meta name="author" content="Nova Studio Web">
+    <meta name="description" content="${escapeHtml(heroSubtitle)}">
+    <meta name="keywords" content="${escapeHtml(clientName)}, ${escapeHtml(sectorBadge)}, diseño web RD, casos de éxito Nova Studio Web">
+    <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
 
-        <link rel="canonical" href="${escapeHtml(canonicalUrl)}" />
-        <meta property="og:type" content="article" />
-        <meta property="og:title" content="${escapeHtml(clientName)} | Caso de Éxito Nova Studio Web" />
-        <meta property="og:description" content="${escapeHtml(heroSubtitle)}" />
-        <meta property="og:image" content="${escapeHtml(ogImageUrl)}" />
-        <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
-        <meta property="og:site_name" content="Nova Studio Web" />
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="${escapeHtml(clientName)} | Caso de Éxito Nova Studio Web">
+    <meta property="og:description" content="${escapeHtml(heroSubtitle)}">
+    <meta property="og:image" content="${escapeHtml(ogImageUrl)}">
+    <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
+    <meta property="og:site_name" content="Nova Studio Web">
 
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Caso de Éxito: ${escapeHtml(clientName)} | Nova Studio Web" />
-        <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}" />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Caso de Éxito: ${escapeHtml(clientName)} | Nova Studio Web">
+    <meta name="twitter:image" content="${escapeHtml(ogImageUrl)}">
 
-        <link rel="stylesheet" href="/assets/css/style.css">
-        <link rel="stylesheet" href="/assets/css/casos.css">
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-        <link rel="icon" type="image/webp" href="/assets/img/logo_removed.webp">
-    </head>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/pages.css">
+    <link rel="icon" type="image/webp" href="/assets/img/logo_removed.webp">
+</head>
+<body>
+    <div id="header-container"></div>
 
-    <body>
-        <div id="preloader">
-            <div class="loader-content">
-                <div class="loader-logo">NOVA STUDIO WEB</div>
-                <div class="loader-line-container"><div class="loader-line"></div></div>
-            </div>
-        </div>
-
-        <header id="header-container"></header>
-
-        <main>
-            <section class="case-hero">
-                <div class="hero-glow glow-1"></div>
-                <div class="container position-relative z-1 text-center">
-                    <div class="case-badge mb-3">${escapeHtml(sectorBadge)}</div>
-                    <h1 class="hero-title">${escapeHtml(heroTitlePrefix)} <span class="text-gradient">${escapeHtml(heroTitleGradient)}</span></h1>
-                    <p class="hero-subtitle mx-auto">
-                        ${escapeHtml(heroSubtitle)}
-                    </p>
-                    <a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary mt-3 d-inline-flex">
+    <main>
+        <section class="page-hero">
+            <div class="container-shell">
+                <span class="kicker">${escapeHtml(sectorBadge)}</span>
+                <h1>${escapeHtml(heroHeading)}</h1>
+                <p>${escapeHtml(heroSubtitle)}</p>
+                <div style="margin-top: 24px; display: flex; flex-wrap: wrap; gap: 14px;">
+                    <a href="${escapeHtml(liveUrl)}" target="_blank" rel="noopener noreferrer" class="btn-primary">
                         Visitar Proyecto en Vivo <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </a>
+                    <a href="/proyectos" class="btn-secondary">Todos los proyectos</a>
                 </div>
-            </section>
 
-            <section class="case-stats-section">
-                <div class="container">
-                    <div class="stats-grid">
-                        <div class="stat-item">
-                            <span class="stat-label">Cliente</span>
-                            <strong class="stat-value">${escapeHtml(clientName)}</strong>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-label">Sector</span>
-                            <strong class="stat-value">${escapeHtml(sectorLabel)}</strong>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-label">Servicios</span>
-                            <strong class="stat-value">${escapeHtml(servicesLabel)}</strong>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-label">Tecnología</span>
-                            <strong class="stat-value">${escapeHtml(techLabel)}</strong>
-                        </div>
+                <div class="metrics-strip">
+                    <div class="metric-cell">
+                        <span class="metric-value">${escapeHtml(clientName)}</span>
+                        <span class="metric-label">Cliente</span>
+                    </div>
+                    <div class="metric-cell">
+                        <span class="metric-value">${escapeHtml(sectorLabel)}</span>
+                        <span class="metric-label">Sector</span>
+                    </div>
+                    <div class="metric-cell">
+                        <span class="metric-value">${escapeHtml(servicesLabel)}</span>
+                        <span class="metric-label">Servicios</span>
+                    </div>
+                    <div class="metric-cell">
+                        <span class="metric-value">${escapeHtml(techLabel)}</span>
+                        <span class="metric-label">Tecnología</span>
                     </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <section class="case-story-section py-5">
-                <div class="container" style="max-width: 900px;">
-
-                    <div class="story-block mb-5">
-                        <h2 class="text-white mb-3"><i class="fa-solid fa-circle-exclamation text-gradient"></i> El Reto Comercial</h2>
-                        <p class="text-muted fs-5">${escapeHtml(challengeText)}</p>
+        <section class="section-pad">
+            <div class="container-shell">
+                <div class="case-prose">
+                    <div class="case-block">
+                        <span class="kicker">01. El reto comercial</span>
+                        <h2>Contexto y objetivos del proyecto</h2>
+                        <p>${escapeHtml(challengeText)}</p>
                     </div>
 
-                    <div class="case-mockup my-5 text-center">
-                        <img src="${escapeHtml(mockupImage)}" alt="Mockup del proyecto ${escapeHtml(clientName)}" class="img-fluid rounded-4 shadow-lg border border-dark">
+                    <div class="media-frame case-mockup-wrap">
+                        <img src="${escapeHtml(mockupImage)}" alt="Mockup del proyecto ${escapeHtml(clientName)}" referrerpolicy="no-referrer">
                     </div>
 
-                    <div class="story-block mb-5">
-                        <h2 class="text-white mb-3"><i class="fa-solid fa-lightbulb text-gradient"></i> La Solución Nova Studio</h2>
-                        <p class="text-muted fs-5">${escapeHtml(solutionParagraph1)}</p>
-                        ${solutionParagraph2 ? `<p class="text-muted fs-5">${escapeHtml(solutionParagraph2)}</p>` : ''}
+                    <div class="case-block">
+                        <span class="kicker">02. La solución Nova Studio</span>
+                        <h2>Arquitectura e implementación digital</h2>
+                        <p>${escapeHtml(solutionParagraph1)}</p>
+                        ${solutionParagraph2 ? `<p>${escapeHtml(solutionParagraph2)}</p>` : ''}
                     </div>
 
-                    <div class="case-features row g-4 mt-4">
-                        <div class="col-md-6">
-                            <div class="feature-card">
-                                <i class="${safeIcon(feature1Icon)}"></i>
-                                <h4>${escapeHtml(feature1Title)}</h4>
-                                <p>${escapeHtml(feature1Desc)}</p>
-                            </div>
-                        </div>
-                        <div class="col-md-6">
-                            <div class="feature-card">
-                                <i class="${safeIcon(feature2Icon)}"></i>
-                                <h4>${escapeHtml(feature2Title)}</h4>
-                                <p>${escapeHtml(feature2Desc)}</p>
-                            </div>
-                        </div>
+                    <div class="proof-two-col">
+                        <article class="bento-card">
+                            <span class="bento-index">01.</span>
+                            <h3>${escapeHtml(feature1Title)}</h3>
+                            <p>${escapeHtml(feature1Desc)}</p>
+                        </article>
+                        <article class="bento-card">
+                            <span class="bento-index">02.</span>
+                            <h3>${escapeHtml(feature2Title)}</h3>
+                            <p>${escapeHtml(feature2Desc)}</p>
+                        </article>
                     </div>
-
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <section class="case-cta text-center py-5">
-                <div class="container">
-                    <h2 class="text-white mb-3">${escapeHtml(ctaTitle)}</h2>
-                    <p class="text-muted mb-4 fs-5">${escapeHtml(ctaSubtitle)}</p>
-                    <a href="${escapeHtml(waHref)}" class="btn-primary-final" target="_blank" rel="noopener noreferrer">
-                        ${escapeHtml(ctaButtonText)} <i class="fa-brands fa-whatsapp"></i>
-                    </a>
+        <section class="section-pad section-divider">
+            <div class="container-shell">
+                <div class="cta-band">
+                    <div>
+                        <span class="kicker">Siguiente paso</span>
+                        <h2>${escapeHtml(ctaTitle)}</h2>
+                        <p>${escapeHtml(ctaSubtitle)}</p>
+                    </div>
+                    <div class="cta-band-actions">
+                        <a href="${escapeHtml(waHref)}" class="btn-whatsapp" target="_blank" rel="noopener noreferrer">
+                            ${escapeHtml(ctaButtonText)} <i class="fa-brands fa-whatsapp"></i>
+                        </a>
+                    </div>
                 </div>
-            </section>
-        </main>
+            </div>
+        </section>
+    </main>
 
-        <footer id="footer-container"></footer>
-
-        <script src="/assets/js/main.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-    </body>
+    <div id="footer-container"></div>
+    <script src="/assets/js/main.js"></script>
+</body>
 </html>
 `;
 }

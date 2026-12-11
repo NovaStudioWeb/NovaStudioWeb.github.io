@@ -1,126 +1,57 @@
 <!doctype html>
 <html lang="es">
 <head>
-        <title>Error 404 - Página no encontrada | Nova Studio Web</title>
-        
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <meta name="author" content="Nova Studio Web" />
-        
-        <meta name="robots" content="noindex, follow" />
-        <meta name="description" content="Página no encontrada en Nova Studio Web. Regresa a nuestro inicio para digitalizar tu negocio en Santo Domingo Este." />
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, follow">
+    <title>404 — Página no encontrada | Nova Studio Web</title>
 
-        <meta property="og:type" content="website" />
-        <meta property="og:title" content="Error 404 | Nova Studio Web" />
-        <meta property="og:description" content="Página no encontrada en Nova Studio Web. Regresa a nuestro inicio para digitalizar tu negocio." />
-        <meta property="og:image" content="https://novastudioweb.github.io/assets/img/index/hero-seccion.webp" />
-        <meta property="og:url" content="https://novastudioweb.github.io/404.html" />
-        <meta property="og:site_name" content="Nova Studio Web" />
+    <meta name="description" content="Página no encontrada en Nova Studio Web. Regresa al inicio o explora nuestros servicios y portafolio.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <link rel="stylesheet" href="/assets/css/pages.css">
+    <link rel="icon" type="image/webp" href="/assets/img/logo_removed.webp">
+</head>
+<body>
+    <div id="header-container"></div>
 
-        <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content="Error 404 | Nova Studio Web" />
-        <meta name="twitter:description" content="Página no encontrada en Nova Studio Web. Regresa a nuestro inicio." />
-        <meta name="twitter:image" content="https://novastudioweb.github.io/assets/img/index/hero-seccion.webp" />
-
-        <link rel="stylesheet" href="/assets/css/style.css">
-        <link rel="stylesheet" href="/assets/css/404.css"> 
-        
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" crossorigin="anonymous" />
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-
-        <link rel="icon" type="image/webp" href="/assets/img/logo_removed.webp">
-        <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/logo_removed.webp">
-    </head>
-
-    <body class="d-flex flex-column min-vh-100">
-        <div id="preloader">
-            <div class="loader-content">
-                <div class="loader-logo">NOVA STUDIO WEB</div>
-                <div class="loader-line-container"><div class="loader-line"></div></div>
+    <main class="center-page">
+        <div class="container-shell" style="display: flex; justify-content: center;">
+            <div class="status-card">
+                <div class="status-code">404</div>
+                <h1 style="font-size: clamp(1.75rem, 3vw, 2.3rem); margin-bottom: 12px;">No encontramos esa ruta</h1>
+                <p style="color: var(--text-secondary); margin-bottom: 28px;">
+                    Es posible que el enlace haya cambiado o contenga un error tipográfico. Puedes volver al inicio o avisarnos directamente por WhatsApp.
+                </p>
+                <div style="display: flex; flex-wrap: wrap; gap: 12px;">
+                    <a href="/" id="go-back-btn" class="btn-primary">Volver al inicio</a>
+                    <a href="https://wa.me/18295282607" id="report-error-btn" class="btn-secondary" target="_blank" rel="noopener noreferrer">
+                        Reportar enlace <i class="fa-brands fa-whatsapp"></i>
+                    </a>
+                </div>
             </div>
         </div>
+    </main>
 
-        <header id="header-container"></header>
-
-        <main class="flex-grow-1 d-flex flex-column">
-            <section class="error-section flex-grow-1 d-flex align-items-center justify-content-center text-center position-relative">
-                <div class="hero-glow glow-1"></div>
-                <div class="hero-glow glow-2"></div>
-                
-                <div class="container position-relative z-1 error-container">
-                    <div class="error-code glitch" data-text="404">404</div>
-                    
-                    <h1 class="error-title">¡Ups! Enlace <span class="text-gradient">Roto</span></h1>
-                    
-                    <p class="error-subtitle mx-auto">
-                        Parece que la página que buscas no existe en nuestro servidor o fue movida a otro directorio. 
-                        Pero no te preocupes, no has roto el internet. Volvamos a la base.
-                    </p>
-                    
-                    <div class="error-buttons mt-5">
-                        <a href="/" id="go-back-btn" class="btn-primary-final">
-                            <i class="fa-solid fa-code"></i> Volver al Inicio
-                        </a>
-                        <a href="#" id="report-error-btn" class="btn-secondary-final" target="_blank" rel="noopener noreferrer">
-                            Reportar Error <i class="fa-brands fa-whatsapp"></i>
-                        </a>
-                    </div>
-                </div>
-            </section>
-        </main>
-
-        <footer id="footer-container" class="mt-auto"></footer>
-
-        <script>
-            /**
-             * Efecto interactivo y Enlaces Dinámicos para la página 404
-             */
-            document.addEventListener("DOMContentLoaded", () => {
-                
-                /* --- 1. ANIMACIÓN DEL TEXTO 404 --- */
-                const errorCode = document.querySelector('.error-code');
-                const errorSection = document.querySelector('.error-section');
-
-                if (errorCode && errorSection) {
-                    errorSection.addEventListener('mousemove', (e) => {
-                        const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
-                        const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
-                        errorCode.style.transform = `translate(${xAxis}px, ${yAxis}px)`;
-                    });
-
-                    errorSection.addEventListener('mouseleave', () => {
-                        errorCode.style.transition = 'transform 0.5s ease';
-                        errorCode.style.transform = `translate(0px, 0px)`;
-                        setTimeout(() => {
-                            errorCode.style.transition = 'none';
-                        }, 500);
-                    });
-                }
-
-                /* --- 2. ENLACES DINÁMICOS --- */
-                const reportBtn = document.getElementById('report-error-btn');
-                if (reportBtn) {
-                    const brokenUrl = window.location.href;
-                    const phoneNumber = "18295282607";
-                    const message = `¡Hola Equipo Nova! Estaba navegando y me topé con un Error 404 en esta URL:\n\n${brokenUrl}\n\nLes aviso por aquí para que puedan echarle un ojo.`;
-                    reportBtn.href = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
-                }
-
-                // B) Botón de Retroceso Inteligente
-                const goBackBtn = document.getElementById('go-back-btn');
-                if (goBackBtn) {
-                    goBackBtn.addEventListener('click', (e) => {
-                        // Verifica si el usuario vino de una página interna de tu sitio web
-                        if (document.referrer && document.referrer.includes(window.location.hostname)) {
-                            e.preventDefault(); 
-                            window.history.back(); 
-                        }
-                    });
-                }
-            });
-        </script>
-        
-        <script src="/assets/js/main.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
-    </body>
+    <div id="footer-container"></div>
+    <script src="/assets/js/main.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const reportBtn = document.getElementById('report-error-btn');
+            if (reportBtn) {
+                const msg = `¡Hola Equipo Nova! Encontré un error 404 en esta URL:\n${window.location.href}`;
+                reportBtn.href = `https://wa.me/18295282607?text=${encodeURIComponent(msg)}`;
+            }
+            const goBackBtn = document.getElementById('go-back-btn');
+            if (goBackBtn) {
+                goBackBtn.addEventListener('click', (e) => {
+                    if (document.referrer && document.referrer.includes(window.location.hostname)) {
+                        e.preventDefault();
+                        window.history.back();
+                    }
+                });
+            }
+        });
+    </script>
+</body>
 </html>

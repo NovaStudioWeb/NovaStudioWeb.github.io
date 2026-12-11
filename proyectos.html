@@ -1,31 +1,31 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Portafolio de Proyectos y Casos de Éxito | Nova Studio Web</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Portafolio y Casos de Éxito | Nova Studio Web</title>
 
-    <meta name="author" content="Nova Studio Web" />
-    <meta name="description" content="Explora los proyectos de Nova Studio Web: sitios web informativos, menús digitales QR, tiendas online e identidad visual en República Dominicana." />
-    <meta name="keywords" content="portafolio diseño web RD, casos de éxito web, menús digitales, tiendas online Santo Domingo Este, Nova Studio Web proyectos" />
-    <link rel="canonical" href="https://novastudioweb.github.io/proyectos" />
+    <meta name="author" content="Nova Studio Web">
+    <meta name="description" content="Explora los proyectos de Nova Studio Web: sitios web informativos, menús digitales QR, tiendas online e identidad visual en República Dominicana.">
+    <meta name="keywords" content="portafolio diseño web RD, casos de éxito web, menús digitales, tiendas online Santo Domingo Este, Nova Studio Web">
+    <link rel="canonical" href="https://novastudioweb.github.io/proyectos">
 
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="es_DO" />
-    <meta property="og:title" content="Casos de Éxito y Portafolio | Nova Studio Web" />
-    <meta property="og:description" content="Webs informativas, menús digitales y branding construidos para hacer crecer negocios reales en República Dominicana." />
-    <meta property="og:image" content="https://novastudioweb.github.io/assets/img/mockups/aurastay_mockup.webp" />
-    <meta property="og:url" content="https://novastudioweb.github.io/proyectos" />
-    <meta property="og:site_name" content="Nova Studio Web" />
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_DO">
+    <meta property="og:title" content="Portafolio y Casos de Éxito | Nova Studio Web">
+    <meta property="og:description" content="Webs informativas, menús digitales y branding construidos para impulsar negocios en República Dominicana.">
+    <meta property="og:image" content="https://novastudioweb.github.io/assets/img/mockups/aurastay_mockup.webp">
+    <meta property="og:url" content="https://novastudioweb.github.io/proyectos">
+    <meta property="og:site_name" content="Nova Studio Web">
 
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Casos de Éxito y Portafolio | Nova Studio Web" />
-    <meta name="twitter:description" content="Explora nuestros casos de éxito y descubre cómo transformamos negocios locales en RD." />
-    <meta name="twitter:image" content="https://novastudioweb.github.io/assets/img/mockups/aurastay_mockup.webp" />
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Portafolio y Casos de Éxito | Nova Studio Web">
+    <meta name="twitter:description" content="Explora nuestros casos de éxito y descubre cómo transformamos negocios en RD.">
+    <meta name="twitter:image" content="https://novastudioweb.github.io/assets/img/mockups/aurastay_mockup.webp">
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="/assets/css/style.css">
-    <link rel="stylesheet" href="/assets/css/proyectos.css">
+    <link rel="stylesheet" href="/assets/css/pages.css">
 
     <link rel="icon" type="image/webp" href="/assets/img/logo_removed.webp">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/logo_removed.webp">
@@ -41,52 +41,55 @@
     </script>
 </head>
 <body>
-    <div id="preloader">
-        <div class="loader-content">
-            <div class="loader-logo">NOVA STUDIO WEB</div>
-            <div class="loader-line-container"><div class="loader-line"></div></div>
-            <div class="loader-text">CARGANDO... <span id="load-percentage">0</span>%</div>
-        </div>
-    </div>
-
-    <header id="header-container"></header>
+    <div id="header-container"></div>
 
     <main>
-        <section class="page-header">
-            <div class="section-container text-center">
-                <h1 class="page-title">Casos de <span class="text-gradient">Éxito</span></h1>
-                <p class="page-subtitle">No solo hacemos páginas web; diseñamos webs informativas, menús digitales y marcas que impulsan las ventas de tu negocio.</p>
+        <section class="page-hero">
+            <div class="container-shell">
+                <span class="kicker">Archivo de proyectos</span>
+                <h1>Casos de Éxito</h1>
+                <p>Cada proyecto documenta el reto operativo del cliente, la arquitectura aplicada y el resultado final en producción.</p>
             </div>
         </section>
 
-        <section class="projects-gallery">
-            <div class="section-container">
-                <div id="projects-loader" class="projects-featured-grid">
-                    <p class="text-center">Cargando portafolio...</p>
+        <section class="section-pad">
+            <div class="container-shell">
+                <div class="section-head-split">
+                    <p style="color: var(--text-secondary);">Filtra por tipo de solución o abre cada caso completo.</p>
+                    <div class="filter-segmented" role="group" aria-label="Filtrar proyectos por categoría">
+                        <button type="button" class="filter-btn active" data-project-filter="all">Todos</button>
+                        <button type="button" class="filter-btn" data-project-filter="web">Web Informativa</button>
+                        <button type="button" class="filter-btn" data-project-filter="menu">Menú Digital</button>
+                        <button type="button" class="filter-btn" data-project-filter="ecommerce">E-commerce</button>
+                    </div>
                 </div>
+
+                <div id="projects-loader" class="portfolio-grid"></div>
             </div>
         </section>
 
-        <section class="cta-services-section">
-            <div class="section-container">
-                <div class="cta-banner">
-                    <div class="cta-banner-glow"></div>
-                    <div class="cta-banner-content text-center">
-                        <h2>¿Tu negocio es el <span class="text-gradient">próximo</span>?</h2>
-                        <p>Planes iniciales desde RD$3,500 y soluciones avanzadas a medida para transformar tu idea en una herramienta digital de alto impacto.</p>
-                        <div class="cta-action">
-                            <a href="https://wa.me/18295282607?text=%C2%A1Hola!%20Quiero%20que%20mi%20negocio%20sea%20el%20pr%C3%B3ximo.%20Estoy%20listo%20para%20transformar%20mi%20idea%20en%20una%20soluci%C3%B3n%20digital%20de%20alto%20impacto.%20%C2%BFC%C3%B3mo%20empezamos%3F" class="btn-primary btn-large pulse-wa-glow" target="_blank" rel="noopener noreferrer">
-                                Iniciar mi Proyecto <i class="fa-brands fa-whatsapp"></i>
-                            </a>
-                        </div>
+        <section class="section-pad section-divider">
+            <div class="container-shell">
+                <div class="cta-band">
+                    <div>
+                        <span class="kicker">Próximo lanzamiento</span>
+                        <h2>¿Quieres que tu empresa sea nuestro próximo caso de éxito?</h2>
+                        <p>Planes desde RD$3,500 y desarrollos avanzados a medida. Hablemos sobre tus objetivos hoy.</p>
+                    </div>
+                    <div class="cta-band-actions">
+                        <a href="https://wa.me/18295282607?text=%C2%A1Hola!%20Vi%20su%20portafolio%20y%20quiero%20que%20mi%20negocio%20sea%20su%20pr%C3%B3ximo%20caso%20de%20%C3%A9xito."
+                           class="btn-whatsapp"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Iniciar mi Proyecto <i class="fa-brands fa-whatsapp"></i>
+                        </a>
                     </div>
                 </div>
             </div>
         </section>
     </main>
 
-    <footer id="footer-container"></footer>
-
+    <div id="footer-container"></div>
     <script src="/assets/js/main.js"></script>
 </body>
 </html>
